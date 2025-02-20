@@ -9,6 +9,7 @@
 body {
     background-color: #fafaf8;
     font-family: 'Prompt', sans-serif;
+    background-color: #ffffd8;
 }
 
 .container {
@@ -19,7 +20,7 @@ body {
 
 /* Navbar */
 nav {
-    background-color: rgb(255, 255, 255);
+    background-color: #6ebc48;
     padding: 1.5rem 0;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     border-radius: 1.5rem;
@@ -48,7 +49,7 @@ nav {
 .menu li a {
     font-size: 1.2rem;
     font-weight: 600;
-    color: #333;
+    color: white;
     transition: color 0.3s;
 }
 

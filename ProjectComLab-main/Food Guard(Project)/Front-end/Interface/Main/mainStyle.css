@@ -9,6 +9,7 @@
 body {
     background-color: #fafaf8;
     font-family: 'Prompt', sans-serif;
+    background-color: #ffffd8;
 }
 
 .container {
@@ -19,11 +20,13 @@ body {
 
 /* Navbar */
 nav {
-    background-color: rgb(255, 255, 255);
+    background-color: #6ebc48;
     padding: 1.5rem 0;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     border-radius: 1.5rem;
-    /* margin-bottom: 2rem; */
+    position: relative;
+    /* หรือ absolute, fixed */
+    z-index: 2;
 }
 
 .nav-con {
@@ -48,7 +51,7 @@ nav {
 .menu li a {
     font-size: 1.2rem;
     font-weight: 600;
-    color: #333;
+    color: #ffffff;
     transition: color 0.3s;
 }
 
@@ -62,7 +65,9 @@ nav {
     margin: 1rem;
 }
 
-.bar1, .bar2, .bar3 {
+.bar1,
+.bar2,
+.bar3 {
     width: 35px;
     height: 5px;
     background-color: #333;
@@ -74,8 +79,11 @@ nav {
 
 /* Section หลัก */
 .main {
+    position: relative;
+    z-index: 1;
+    background-color: rgb(250, 250, 248);
     background-image: url("../Picture/backgroud.png");
-    padding: 3rem 0;
+    padding: 4rem 0;
 }
 
 .main-con {
@@ -93,13 +101,13 @@ nav {
 
 .text h1 {
     font-size: 2.8rem;
-    color: #333;
+    color: black;
     margin-bottom: 1rem;
 }
 
-.text h3 {
+.text p {
     font-size: 1.2rem;
-    color: #555;
+    color: black;
     line-height: 1.6;
     margin-bottom: 1.5rem;
 }
@@ -108,7 +116,6 @@ nav {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 2rem;
-    /* margin-bottom: 2rem; */
 }
 
 .icon div {
@@ -129,7 +136,7 @@ nav {
 
 .go a {
     border: 2px solid #333;
-    margin: 2rem;
+    margin-top: 2rem;
     display: inline-block;
     font-size: 1.35rem;
     padding: 1rem 1.8rem;
@@ -143,6 +150,7 @@ nav {
     background-color: #ff9900;
     transform: scale(1.03);
 }
+
 /* 
 .main-con .image {
     max-width: 100%;
@@ -192,7 +200,7 @@ nav {
 .container {
     max-width: 1200px;
     margin: auto;
-    padding: 0 2rem;
+    padding: 0 1rem;
 }
 
 /* Feature Box Grid */
@@ -209,13 +217,14 @@ nav {
 
 .feat-box .pic {
     width: 100%;
-    height: 300px; /* ปรับขนาดให้รูป */
-    background-color: #ffffa8;
+    height: 300px;
+    /* ปรับขนาดให้รูป */
+    background-color: #ffcc00;
     border-radius: 1rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 2px solid #333;
+    /* border: 2px solid #333; */
     overflow: hidden;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -224,7 +233,8 @@ nav {
 .feat-box .pic img {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* ป้องกันรูปบิดเบี้ยว */
+    object-fit: cover;
+    /* ป้องกันรูปบิดเบี้ยว */
 }
 
 /* ข้อความอยู่นอกกรอบ */
@@ -242,6 +252,5 @@ nav {
 .feat-text p {
     font-size: 1.2rem;
     line-height: 1.8;
-    color: #555;
+    color: #5b5b4c;
 }
-
