@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วันหมดอายุ</title>
+    <link rel="stylesheet" href="expireStyle.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&family=Prompt:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="container">
+            <div class="nav-con">
+                <div class="logo">
+                    <a href="../Picture/logo (white).png"><img src="../Picture/logo (white).png" alt="Logo"></a>
+                </div>
+                <div class="menu">
+                    <ul>
+                        <li><a href="../Main/mainIndex.html">หน้าแรก</a></li>
+                        <li><a href="../Category/categoryIndex.html">ประเภทอาหาร</a></li>
+                        <li><a href="../List/list-GreenIndex.html">รายการ</a></li>
+                        <li><a href="../Expire/expireIndex.html">วันหมดอายุ <span class="badge"></span></a></li>
+                        <li><a href="#">เข้าสู่ระบบ</a></li>
+                    </ul>
+                </div>
+                <div class="menu-bar" onclick="myFunction(this)">
+                    <div class="bar1"></div>
+                    <div class="bar2"></div>
+                    <div class="bar3"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Expiration Table -->
+    <section>
+        <div class="expire">
+            <div class="container">
+                <h1>วันหมดอายุ</h1>
+                <div class="color-type">
+                    <div class="color-icon" id="red">
+                        <h3></h3>
+                        <p>หมดอายุแล้ว</p>
+                    </div>
+                    <div class="color-icon" id="orange">
+                        <h3></h3>
+                        <p>หมดอายุภายใน 1-3 วัน</p>
+                    </div>
+                    <div class="color-icon" id="yellow">
+                        <h3></h3>
+                        <p>หมดอายุภายใน 4-7 วัน</p>
+                    </div>
+                    <div class="color-icon" id="green">
+                        <h3></h3>
+                        <p>หมดอายุภายใน 8-14++ วัน</p>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>รูปภาพ</th>
+                            <th>ชื่อ</th>
+                            <th>ประเภทอาหาร</th>
+                            <th>หมดอายุในอีก</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><img src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8ZWdnfGVufDB8fDB8fHww" alt="ไข่ไก่"></td>
+                            <td>ไข่ไก่</td>
+                            <td>อื่นๆ</td>
+                            <td class="expired">หมดอายุแล้ว</td>
+                        </tr>
+                        <tr>
+                            <td><img src="https://images.unsplash.com/photo-1444731961956-751ed90465a5?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="มะเขือเทศ"></td>
+                            <td>มะเขือเทศ</td>
+                            <td>ผักและผลไม้</td>
+                            <td>1 วัน</td>
+                        </tr>
+                        <tr>
+                            <td><img src="https://plus.unsplash.com/premium_photo-1669984111649-add99106f48f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8bWVhdHxlbnwwfHwwfHx8MA%3D%3D" alt="เนื้อหมู"></td>
+                            <td>เนื้อหมู</td>
+                            <td>เนื้อสัตว์</td>
+                            <td>1 วัน</td>
+                        </tr>
+                        <tr>
+                            <td><img src="https://images.unsplash.com/photo-1596803244618-8dbee441d70b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGNva2V8ZW58MHx8MHx8fDA%3D" alt="โค้ก"></td>
+                            <td>โค้ก</td>
+                            <td>เครื่องดื่ม</td>
+                            <td>3 วัน</td>
+                        </tr>
+                        <tr>
+                            <td><img src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8ZWdnfGVufDB8fDB8fHww" alt="ไข่ไก่"></td>
+                            <td>ไข่ไก่</td>
+                            <td>อื่นๆ</td>
+                            <td class="expired">หมดอายุแล้ว</td>
+                        </tr>
+                        <tr>
+                            <td><img src="https://images.unsplash.com/photo-1444731961956-751ed90465a5?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="มะเขือเทศ"></td>
+                            <td>มะเขือเทศ</td>
+                            <td>ผักและผลไม้</td>
+                            <td>1 วัน</td>
+                        </tr>
+                        <tr>
+                            <td><img src="https://plus.unsplash.com/premium_photo-1669984111649-add99106f48f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8bWVhdHxlbnwwfHwwfHx8MA%3D%3D" alt="เนื้อหมู"></td>
+                            <td>เนื้อหมู</td>
+                            <td>เนื้อสัตว์</td>
+                            <td>1 วัน</td>
+                        </tr>
+                        <tr>
+                            <td><img src="https://images.unsplash.com/photo-1596803244618-8dbee441d70b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGNva2V8ZW58MHx8MHx8fDA%3D" alt="โค้ก"></td>
+                            <td>โค้ก</td>
+                            <td>เครื่องดื่ม</td>
+                            <td>3 วัน</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <script src="../Category/nav.js"></script>
+</body>
+</html>
