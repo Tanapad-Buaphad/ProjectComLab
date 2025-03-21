@@ -24,6 +24,8 @@ nav {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     border-radius: 1.5rem;
     margin-bottom: 2rem;
+    position: relative;
+    z-index: 9999;
 }
 
 .nav-con {
@@ -176,19 +178,10 @@ img {
     font-weight: bold;
 }
 
-@media only screen and (max-width: 860px) {
-    .menu {
-        display: none;
-    }
-    .menu-bar {
-        display: inline-block;
-    }
-}
-
 @media screen and (max-width: 768px) {
     /* ปรับ container */
     .container {
-        padding: 0 0.5rem;
+        padding: 0 1rem;
     }
 
     /* ปรับ navbar */
@@ -234,6 +227,7 @@ img {
         width: 50px;
         height: 50px;
     }
+    
 }
 
 @media screen and (max-width: 576px) {
@@ -287,13 +281,19 @@ img {
 
 /* ปรับ menu mobile */
 @media screen and (max-width: 860px) {
+    .menu {
+        display: none;
+    }
+    .menu-bar {
+        display: inline-block;
+    }
     .menu.active {
         display: block;
         position: absolute;
         top: 100px;
         left: 0;
         right: 0;
-        background-color: #6ebc48;
+        background-color: #80c95b;
         padding: 1rem;
         border-radius: 0 0 1rem 1rem;
     }
@@ -305,6 +305,12 @@ img {
 
     .menu.active li {
         margin: 0.5rem 0;
+    }
+    .menu.active li:hover {
+        background-color: #8ccf6a;
+        width: 100%;
+        text-align: center;
+        height: 100%;
     }
 
     .menu.active a {

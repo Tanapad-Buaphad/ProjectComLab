@@ -24,6 +24,8 @@ nav {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     border-radius: 1.5rem;
     margin-bottom: 2rem;
+    position: relative;
+    z-index: 9999;
 }
 
 .nav-con {
@@ -157,15 +159,6 @@ nav {
     }
 }
 
-@media only screen and (max-width: 860px) {
-    .menu {
-        display: none;
-    }
-    .menu-bar {
-        display: inline-block;
-    }
-}
-
 /* เพิ่ม CSS ต่อจากของเดิม */
 
 /* Tablet (768px - 1024px) */
@@ -193,7 +186,7 @@ nav {
     }
 
     .menu li a {
-        font-size: 1rem;
+        font-size: 1.2rem;
     }
 }
 
@@ -272,13 +265,19 @@ nav {
 
 /* ปรับปรุง Menu Mobile */
 @media only screen and (max-width: 860px) {
+    .menu {
+        display: none;
+    }
+    .menu-bar {
+        display: inline-block;
+    }
     .menu.active {
         display: block;
         position: absolute;
-        top: 100%;
+        top: 100px;
         left: 0;
         right: 0;
-        background-color: #6ebc48;
+        background-color: #80c95b;
         padding: 1rem;
         border-radius: 0 0 1rem 1rem;
     }
@@ -291,19 +290,29 @@ nav {
     .menu.active li {
         margin: 0.5rem 0;
     }
-
-    /* Animation for menu bar */
-    .change .bar1 {
-        transform: rotate(-45deg) translate(-9px, 6px);
+    .menu.active li:hover {
+        background-color: #8ccf6a;
+        width: 100%;
+        text-align: center;
+        height: 100%;
     }
 
-    .change .bar2 {
-        opacity: 0;
+    .menu.active a {
+        font-size: 1.1rem;
     }
+}
 
-    .change .bar3 {
-        transform: rotate(45deg) translate(-8px, -8px);
-    }
+/* Menu Bar Animation */
+.change .bar1 {
+    transform: rotate(-45deg) translate(-9px, 6px);
+}
+
+.change .bar2 {
+    opacity: 0;
+}
+
+.change .bar3 {
+    transform: rotate(45deg) translate(-8px, -8px);
 }
 
 /* Hover Effects */

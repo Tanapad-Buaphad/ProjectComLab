@@ -1,54 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>เพิ่มรายการ</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เพิ่มรายการ</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&family=Prompt:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="addStyle.css">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&family=Prompt:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="addStyle.css">
 </head>
+
 <body>
-    <div class="add">
-        <div class="add-con">
+  <div class="add">
+    <div class="add-con">
 
-            <button class="close-button" id="closeButton">×</button>
-            <!-- Section รูปภาพ -->
-            <form id="addForm" enctype="multipart/form-data">
-                <div class="add-img">
-                  <div class="image-upload">
-                    <label for="fileInput" id="imagePreview">
-                      <img src="../Picture/plus.png" alt="เพิ่มรูปภาพ" class="plus-icon">
-                    </label>
-                    <input type="file" id="fileInput" name="image" accept="image/*" hidden>
-                  </div>
-                  <p>ใส่รูปภาพ</p>
-                </div>
-              
-                <div class="inform">
-                  <div class="input-group">
-                    <label>ชื่อ</label>
-                    <input type="text" id="nameInput" name="name" placeholder="กรอกชื่ออาหารหรือวัตถุดิบ">
-                  </div>
-                  <div class="input-group">
-                    <label>วันที่นำเข้า</label>
-                    <input type="date" id="dateInput" name="import_date">
-                  </div>
-                  <div class="input-group">
-                    <label>วันหมดอายุ</label>
-                    <input type="date" id="expiryDateInput" name="expiry_date">
-                  </div>
-              
-                  <div class="button-group">
-                    <button type="reset" id="clearButton">ลบ</button>
-                    <button type="submit" id="saveButton">บันทึก</button>
-                  </div>
-                </div>
-              </form>
-              
-              <script src="../Adding/addFood.js"></script>
+      <button class="close-button" id="closeButton">×</button>
+      <!-- Section รูปภาพ -->
+      <form id="addForm" enctype="multipart/form-data">
+        <div class="add-img">
+          <div class="image-upload">
+            <label for="fileInput" id="imagePreview">
+              <img src="../Picture/plus.png" alt="เพิ่มรูปภาพ" class="plus-icon">
+            </label>
+            <input type="file" id="fileInput" name="image" accept="image/*" hidden>
+          </div>
+          <p>ใส่รูปภาพ</p>
+        </div>
 
-    <script src="../Adding/addClose.js"></script>
-    <script src="../Adding/addImage.js"></script>
+        <div class="inform">
+          <div class="input-group">
+            <label>ชื่อ</label>
+            <input type="text" id="nameInput" name="name" placeholder="กรอกชื่ออาหารหรือวัตถุดิบ">
+          </div>
+          <div class="input-group">
+            <label>วันที่นำเข้า</label>
+            <input type="date" id="dateInput" name="import_date">
+          </div>
+          <div class="input-group">
+            <label>วันหมดอายุ</label>
+            <input type="date" id="expiryDateInput" name="expiry_date">
+          </div>
+
+          <div class="button-group">
+            <button type="reset" id="clearButton">ลบ</button>
+            <button type="submit" id="saveButton">บันทึก</button>
+          </div>
+        </div>
+      </form>
+
+      <script src="../Adding/addFood.js"></script>
+
+      <script src="../Adding/addClose.js"></script>
+      <script src="../Adding/addImage.js"></script>
 </body>
+
 </html>

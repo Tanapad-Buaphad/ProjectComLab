@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>รายการผักและผลไม้</title>
   <!-- โค้ดเดิมของคุณ -->
   <link rel="stylesheet" href="listStyle.css">
-  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&family=Prompt:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&family=Prompt:wght@400;700&display=swap"
+    rel="stylesheet">
   <!-- [ADDED] รวมสไตล์ Popup จากโฟลเดอร์ Adding -->
   <link rel="stylesheet" href="../Adding/addStyle.css">
 </head>
+
 <body>
 
   <!-- Navbar (คงโค้ดเดิมไว้) -->
@@ -19,7 +22,7 @@
         <div class="logo">
           <a href="../Picture/logo (white).png"><img src="../Picture/logo (white).png" alt="Logo"></a>
         </div>
-        <div class="menu">                   
+        <div class="menu">
           <ul>
             <li><a href="../Main/mainIndex.html">หน้าแรก</a></li>
             <li><a href="../Category/categoryIndex.html">ประเภทอาหาร</a></li>
@@ -28,11 +31,11 @@
             <li><a href="#">เข้าสู่ระบบ</a></li>
           </ul>
         </div>
-        <div class="menu-bar" onclick="myFunction(this)">
+        <div class="menu-bar" onclick="toggleMenu(this)">
           <div class="bar1"></div>
           <div class="bar2"></div>
           <div class="bar3"></div>
-        </div>
+      </div>
       </div>
     </div>
   </nav>
@@ -43,7 +46,7 @@
       <div class="container">
         <div class="list-green-con">
           <div class="head">
-            <h1>ผักและผลไม้</h1> 
+            <h1>ผักและผลไม้</h1>
           </div>
 
           <!-- Category Icons (คงโค้ดเดิมไว้) -->
@@ -63,8 +66,8 @@
             <div class="etc">
               <a href="list-EtcIndex.html">อื่นๆ</a>
             </div>
-            <div class="bar">
-              <img src="../Picture/type-icon.png" alt=""> <!-- โค้ดเดิม -->
+            <div class="bar" onclick="toggleIcons()">
+              <img src="../Picture/type-icon.png" alt="">
             </div>
           </div>
           <!-- จบ Category Icons -->
@@ -73,13 +76,13 @@
           <div id="list-container" class="list" data-category="green">
             <!-- ตัวอย่างรายการเดิม -->
             <div class="box">
-              
+
             </div>
           </div>
           <!-- จบโซนแสดงรายการ -->
 
           <!-- [MODIFIED] เปลี่ยนกล่อง "เพิ่มรายการ" ให้ใช้รูป plus.png และเปิด Popup เมื่อคลิก -->
-          
+
           <!-- จบกล่องเพิ่มรายการ -->
 
         </div>
@@ -102,7 +105,7 @@
         </div>
         <p>ใส่รูปภาพ</p>
       </div>
-      
+
       <!-- Section ฟอร์ม -->
       <div class="inform">
         <div class="input-group">
@@ -132,6 +135,8 @@
   <script src="listScript.js"></script> <!-- โค้ด JS สำหรับ List (เช่น เปิด/ปิด Popup, render รายการ) -->
   <script src="../Adding/addClose.js"></script> <!-- [ADDED] สคริปต์จากโฟลเดอร์ Adding สำหรับปุ่มปิด Popup -->
   <script src="globalList.js"></script>
+  <script src="../Category/nav.js"></script>
 
 </body>
+
 </html>

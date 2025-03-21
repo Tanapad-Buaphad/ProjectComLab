@@ -24,6 +24,8 @@ nav {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     border-radius: 1.5rem;
     margin-bottom: 2rem;
+    position: relative;
+    z-index: 9999;
 }
 
 .nav-con {
@@ -104,6 +106,12 @@ nav {
 
 .bar {
     display: none;
+    cursor: pointer;
+}
+
+.bar img:hover {
+    transform: scale(1.1);
+    transition: 0.25s;
 }
 
 /* Product List */
@@ -202,18 +210,32 @@ nav {
 @media only screen and (max-width: 860px) {
     .menu {
         display: none;
-        flex-direction: column;
-        position: absolute; /* ประกาศแบบแนวดิ่ง */
-        background-color: #6ebc48;
-        width: 100%;
-        top: 100%;
-        left: 0;
-        padding: 1rem;
-        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-        border-radius: 0 0 10px 10px;
     }
     .menu-bar {
         display: inline-block;
+    }
+    .menu.active {
+        display: block;
+        position: absolute;
+        top: 100px;
+        left: 0;
+        right: 0;
+        background-color: #6ebc48;
+        padding: 1rem;
+        border-radius: 0 0 1rem 1rem;
+    }
+
+    .menu.active ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .menu.active li {
+        margin: 0.5rem 0;
+    }
+
+    .menu.active a {
+        font-size: 1.1rem;
     }
 }
 
