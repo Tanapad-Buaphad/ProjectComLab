@@ -1,14 +1,15 @@
 <?php
-$servername = "localhost";      // สำหรับ XAMPP หรือ Local Server
-$username = "root@localhost";             // ถ้าใช้ XAMPP username มักเป็น "root"
-$password = "Taobuji3@!";                 // ถ้าใช้ XAMPP ปกติจะไม่มีรหัสผ่าน (หรือใส่รหัสผ่านของคุณ)
-$database = "mydb";       // ชื่อฐานข้อมูลที่คุณสร้าง
+$servername = "localhost";
+$username = "root";
+$password = ""; // ถ้าไม่ได้ตั้งรหัสผ่าน ให้เว้นว่าง
+$dbname = "projectdb"; // เปลี่ยนชื่อฐานข้อมูลให้ตรงกับที่คุณสร้างใน phpMyAdmin
 
-// สร้างการเชื่อมต่อ
-$conn = new mysqli($servername, $username, $password, $database);
+$conn = new mysqli($servername, $username, $password, $dbname);
 
 // ตรวจสอบการเชื่อมต่อ
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
+// ถ้าไม่อยากโชว์ข้อความนี้ให้ลบออก
+// echo "Connected successfully";
 ?>

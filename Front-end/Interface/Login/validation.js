@@ -45,10 +45,16 @@ form.addEventListener('submit', (e) => {
   .then(response => response.json())
   .then(data => {
     if (data.success) {
-      window.location.href = "mainIndex.php"; // Redirect on success
+      if (email_input) {
+        // Signup สำเร็จ → ไป login
+        window.location.href = "/ProjectComLab-main/Front-end/Interface/Login/login.html";
+      } else {
+        // Login สำเร็จ → ไปหน้า main
+        window.location.href = "/ProjectComLab-main/Front-end/Interface/Main/mainIndex.php";
+      }
     } else {
       showErrors(data.errors);
-    }
+    }    
   })
   .catch(error => console.error("Error:", error));
 

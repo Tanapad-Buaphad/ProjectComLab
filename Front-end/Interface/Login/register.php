@@ -1,39 +1,50 @@
 <?php
+session_start();
+header('Content-Type: application/json');
 include 'connect.php';
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // รับข้อมูลจากฟอร์ม
-    $username = trim($_POST['username']);
-    $email = trim($_POST['email']);
-    $password = trim($_POST['password']);
-    
-    // ตรวจสอบว่าข้อมูลไม่ว่างเปล่า (คุณสามารถเพิ่มการตรวจสอบเพิ่มเติมได้)
-    if (empty($username) || empty($email) || empty($password)) {
-        echo "กรุณากรอกข้อมูลให้ครบถ้วน";
+$errors = [];
+
+// ตรวจสอบว่ามีข้อมูลที่ส่งมาหรือไม่
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $username = trim($_POST['username'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $password = trim($_POST['password'] ?? '');
+
+    // ตรวจสอบค่าว่าง
+    if (!$username) $errors[] = "Username is required";
+    if (!$email) $errors[] = "Email is required";
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Email format is invalid";
+    if (!$password) $errors[] = "Password is required";
+    if (strlen($password) < 8) $errors[] = "Password must have at least 8 characters";
+
+    // ตรวจสอบซ้ำในฐานข้อมูล
+    if (empty($errors)) {
+        $stmt = $conn->prepare("SELECT id FROM users WHERE email = ? OR username = ?");
+        $stmt->bind_param("ss", $email, $username);
+        $stmt->execute();
+        $stmt->store_result();
+
+        if ($stmt->num_rows > 0) {
+            $errors[] = "Username or Email already exists";
+        }
+        $stmt->close();
+    }
+
+    if (!empty($errors)) {
+        echo json_encode(["success" => false, "errors" => $errors]);
         exit();
     }
-    
-    // ตรวจสอบว่ามีผู้ใช้ที่มี email หรือ username ซ้ำกันหรือไม่
-    $stmt = $conn->prepare("SELECT * FROM users WHERE email = ? OR username = ?");
-    $stmt->bind_param("ss", $email, $username);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    
-    if ($result->num_rows > 0) {
-        echo "Email หรือ Username มีอยู่แล้ว";
-        exit();
-    }
-    
-    // บันทึกข้อมูลผู้ใช้ลงในฐานข้อมูล
+
+    // ถ้าผ่านหมดให้บันทึก
     $stmt = $conn->prepare("INSERT INTO users (username, email, password) VALUES (?, ?, ?)");
     $stmt->bind_param("sss", $username, $email, $password);
-    
-    if ($stmt->execute()) {
-        // เมื่อบันทึกข้อมูลสำเร็จ ให้ redirect ไปหน้า login
-        header("Location: login.html");
-        exit();
+    $success = $stmt->execute();
+
+    if ($success) {
+        echo json_encode(["success" => true]);
     } else {
-        echo "เกิดข้อผิดพลาด: " . $conn->error;
+        echo json_encode(["success" => false, "errors" => ["Database error: " . $conn->error]]);
     }
 }
 ?>
