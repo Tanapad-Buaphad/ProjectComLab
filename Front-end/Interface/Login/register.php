@@ -1,50 +1,39 @@
 <?php
 include 'connect.php';
 
-$response = ["success" => false, "errors" => []];
-
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    if (isset($_POST['username'], $_POST['email'], $_POST['password'])) {
-        $username = trim($_POST['username']);
-        $email = trim($_POST['email']);
-        $password = trim($_POST['password']);
-
-        // Check if email already exists
-        $checkEmail = "SELECT * FROM users WHERE email = ?";
-        $stmt = $conn->prepare($checkEmail);
-        $stmt->bind_param("s", $email);
-        $stmt->execute();
-        $result = $stmt->get_result();
-
-        if ($result->num_rows > 0) {
-            $response["errors"][] = "Email already exists!";
-        } else {
-            // Check if username already exists
-            $checkUsername = "SELECT * FROM users WHERE username = ?";
-            $stmt = $conn->prepare($checkUsername);
-            $stmt->bind_param("s", $username);
-            $stmt->execute();
-            $resultUsername = $stmt->get_result();
-
-            if ($resultUsername->num_rows > 0) {
-                $response["errors"][] = "Username already exists!";
-            } else {
-                // Insert user
-                $insertQuery = "INSERT INTO users (username, email, password) VALUES (?, ?, ?)";
-                $stmt = $conn->prepare($insertQuery);
-                $stmt->bind_param("sss", $username, $email, $password);
-                if ($stmt->execute()) {
-                    $response["success"] = true;
-                } else {
-                    $response["errors"][] = "Error: " . $conn->error;
-                }
-            }
-        }
+    // รับข้อมูลจากฟอร์ม
+    $username = trim($_POST['username']);
+    $email = trim($_POST['email']);
+    $password = trim($_POST['password']);
+    
+    // ตรวจสอบว่าข้อมูลไม่ว่างเปล่า (คุณสามารถเพิ่มการตรวจสอบเพิ่มเติมได้)
+    if (empty($username) || empty($email) || empty($password)) {
+        echo "กรุณากรอกข้อมูลให้ครบถ้วน";
+        exit();
+    }
+    
+    // ตรวจสอบว่ามีผู้ใช้ที่มี email หรือ username ซ้ำกันหรือไม่
+    $stmt = $conn->prepare("SELECT * FROM users WHERE email = ? OR username = ?");
+    $stmt->bind_param("ss", $email, $username);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    
+    if ($result->num_rows > 0) {
+        echo "Email หรือ Username มีอยู่แล้ว";
+        exit();
+    }
+    
+    // บันทึกข้อมูลผู้ใช้ลงในฐานข้อมูล
+    $stmt = $conn->prepare("INSERT INTO users (username, email, password) VALUES (?, ?, ?)");
+    $stmt->bind_param("sss", $username, $email, $password);
+    
+    if ($stmt->execute()) {
+        // เมื่อบันทึกข้อมูลสำเร็จ ให้ redirect ไปหน้า login
+        header("Location: login.html");
+        exit();
     } else {
-        $response["errors"][] = "Please fill in all fields.";
+        echo "เกิดข้อผิดพลาด: " . $conn->error;
     }
 }
-
-header("Content-Type: application/json");
-echo json_encode($response);
 ?>

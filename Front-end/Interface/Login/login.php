@@ -2,37 +2,34 @@
 session_start();
 include 'connect.php';
 
-$response = ["success" => false, "errors" => []];
-
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    if (isset($_POST['username'], $_POST['password'])) {
-        $username = trim($_POST['username']);
-        $password = trim($_POST['password']);
+    $username = trim($_POST['username']);
+    $password = trim($_POST['password']);
 
-        $sql = "SELECT * FROM users WHERE username = ?";
-        $stmt = $conn->prepare($sql);
-        $stmt->bind_param("s", $username);
-        $stmt->execute();
-        $result = $stmt->get_result();
+    // ค้นหา user ตาม username
+    $stmt = $conn->prepare("SELECT * FROM users WHERE username = ?");
+    $stmt->bind_param("s", $username);
+    $stmt->execute();
+    $result = $stmt->get_result();
 
-        if ($result->num_rows > 0) {
-            $user = $result->fetch_assoc();
-
-            // Check password without hashing
-            if ($password === $user['password']) {
-                $_SESSION['username'] = $user['username'];
-                $response["success"] = true;
-            } else {
-                $response["errors"][] = "Incorrect password.";
-            }
-        } else {
-            $response["errors"][] = "User not found.";
-        }
-    } else {
-        $response["errors"][] = "Please fill in all fields.";
+    // หากไม่พบ user
+    if ($result->num_rows == 0) {
+        echo json_encode(["success" => false, "errors" => ["Username ไม่ถูกต้อง"]]);
+        exit();
     }
-}
 
-header("Content-Type: application/json");
-echo json_encode($response);
+    $user = $result->fetch_assoc();
+
+    // ตรวจสอบ password (เปรียบเทียบตรงๆ เนื่องจากไม่ใช้การ hash)
+    if ($password !== $user['password']) {
+        echo json_encode(["success" => false, "errors" => ["Password ไม่ถูกต้อง"]]);
+        exit();
+    }
+
+    // ข้อมูลถูกต้อง เก็บข้อมูล user ลงใน session
+    $_SESSION['user_id'] = $user['id'];
+    $_SESSION['username'] = $user['username'];
+
+    echo json_encode(["success" => true]);
+}
 ?>

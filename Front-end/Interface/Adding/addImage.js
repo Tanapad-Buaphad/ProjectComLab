@@ -1,26 +1,42 @@
-// Get references to the modal and close button elements
+// ประกาศตัวแปรสำหรับอ้างอิง element
 const modal = document.getElementById('addModal');
 const closeButton = document.getElementById('closeButton');
+const fileInput = document.getElementById('fileInput');
+const imagePreviewLabel = document.getElementById('imagePreview');
+const imagePreviewImg = imagePreviewLabel.querySelector('img');
 
-// Function to open the modal
+// ฟังก์ชันเปิดและปิด popup
 function openModal() {
   modal.style.display = 'flex';
 }
-
-// Function to close the modal
 function closeModal() {
   modal.style.display = 'none';
 }
 
-// Event listener for the "Add Item" button
+// เปิด popup เมื่อคลิกปุ่ม "เพิ่มรายการ"
 document.querySelector('.box.add-new').addEventListener('click', openModal);
 
-// Event listener for the close button
+// ปุ่มปิด popup
 closeButton.addEventListener('click', closeModal);
 
-// Event listener for clicking outside the modal
+// เมื่อคลิกนอก popup ให้ปิด popup
 window.addEventListener('click', function(event) {
   if (event.target === modal) {
     closeModal();
   }
 });
+
+// เพิ่ม event listener สำหรับ file input ที่อยู่นอก window click event
+// เพิ่ม debug log เพื่อตรวจสอบ
+fileInput.addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      console.log('Image Data URL:', ev.target.result);  // ควรเห็น Data URL ที่อ่านได้
+      imagePreviewImg.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
