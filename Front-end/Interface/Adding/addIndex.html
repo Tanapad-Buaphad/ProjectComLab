@@ -14,39 +14,39 @@
 
             <button class="close-button" id="closeButton">×</button>
             <!-- Section รูปภาพ -->
-            <div class="add-img">
-                <div class="image-upload">
+            <form id="addForm" enctype="multipart/form-data">
+                <div class="add-img">
+                  <div class="image-upload">
                     <label for="fileInput" id="imagePreview">
-                        <img src="../Picture/plus.png" alt="เพิ่มรูปภาพ" class="plus-icon">
+                      <img src="../Picture/plus.png" alt="เพิ่มรูปภาพ" class="plus-icon">
                     </label>
-                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <input type="file" id="fileInput" name="image" accept="image/*" hidden>
+                  </div>
+                  <p>ใส่รูปภาพ</p>
                 </div>
-                <p>ใส่รูปภาพ</p>
-            </div>
-            
-            <!-- Section ฟอร์ม -->
-            <div class="inform">
-                <div class="input-group">
+              
+                <div class="inform">
+                  <div class="input-group">
                     <label>ชื่อ</label>
-                    <input type="text" id="nameInput" placeholder="กรอกชื่ออาหารหรือวัตถุดิบ">
-                </div>
-                <div class="input-group">
+                    <input type="text" id="nameInput" name="name" placeholder="กรอกชื่ออาหารหรือวัตถุดิบ">
+                  </div>
+                  <div class="input-group">
                     <label>วันที่นำเข้า</label>
-                    <input type="date" id="dateInput">
-                </div>
-                <div class="input-group">
+                    <input type="date" id="dateInput" name="import_date">
+                  </div>
+                  <div class="input-group">
                     <label>วันหมดอายุ</label>
-                    <input type="date" id="expiryDateInput">
-                </div>
-
-                <!-- ปุ่มลบและบันทึก -->
-                <div class="button-group">
-                    <button type="button" id="clearButton">ลบ</button>
+                    <input type="date" id="expiryDateInput" name="expiry_date">
+                  </div>
+              
+                  <div class="button-group">
+                    <button type="reset" id="clearButton">ลบ</button>
                     <button type="submit" id="saveButton">บันทึก</button>
+                  </div>
                 </div>
-            </div>
-        </div>
-    </div>
+              </form>
+              
+              <script src="../Adding/addFood.js"></script>
 
     <script src="../Adding/addClose.js"></script>
     <script src="../Adding/addImage.js"></script>
