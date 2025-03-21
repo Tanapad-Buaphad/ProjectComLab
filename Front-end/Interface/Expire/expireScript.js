@@ -1,77 +1,66 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // กำหนดหมวดหมู่ที่คุณใช้เก็บข้อมูลใน localStorage
-    const categories = ['green', 'dairy', 'meat', 'frozen', 'drinks', 'etc'];
-    let allItems = [];
-    
-    // ดึงข้อมูลจาก localStorage สำหรับแต่ละหมวดหมู่
-    categories.forEach(function(cat) {
-        // key สำหรับหมวดหมู่นี้
-        const key = 'foodItems_' + cat;
-        const items = JSON.parse(localStorage.getItem(key)) || [];
-        // ถ้ายังไม่มี property type ให้เพิ่มเข้าไป
-        items.forEach(function(item) {
-            if (!item.type) {
-                item.type = cat;
-            }
-        });
-        allItems = allItems.concat(items);
-    });
-  
-    // เรียงลำดับรายการตามวันหมดอายุ (จากใกล้ที่สุดไปไกลที่สุด)
-    allItems.sort(function(a, b) {
-        return new Date(a.expiryDate) - new Date(b.expiryDate);
-    });
-  
-    // ดึง reference ไปที่ <tbody> ของตารางใน expireIndex.html
     const tbody = document.querySelector('table tbody');
     const today = new Date();
-  
-    // ล้างข้อมูลใน tbody ก่อนแสดงรายการใหม่
-    tbody.innerHTML = '';
-  
-    // วนลูปแต่ละรายการและสร้างแถวในตาราง
-    allItems.forEach(function(item) {
-        const tr = document.createElement('tr');
-  
-        // คอลัมน์ รูปภาพ
-        const tdImage = document.createElement('td');
-        const img = document.createElement('img');
-        img.src = item.image;
-        img.alt = item.name;
-        tdImage.appendChild(img);
-        tr.appendChild(tdImage);
-  
-        // คอลัมน์ ชื่ออาหาร
-        const tdName = document.createElement('td');
-        tdName.textContent = item.name;
-        tr.appendChild(tdName);
-  
-        // คอลัมน์ ประเภทอาหาร
-        const tdType = document.createElement('td');
-        tdType.textContent = item.type;
-        tr.appendChild(tdType);
-  
-        // คอลัมน์ "หมดอายุในอีก"
-        const tdExpiry = document.createElement('td');
-        const expiryDate = new Date(item.expiryDate);
-        const diffTime = expiryDate - today;
-        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-  
-        if (diffDays <= 0) {
-            tdExpiry.textContent = 'หมดอายุแล้ว';
-            tdExpiry.classList.add('expired'); // CSS กำหนดสีแดงสำหรับรายการหมดอายุแล้ว
-        } else {
-            tdExpiry.textContent = diffDays + ' วัน';
-            if (diffDays <= 3) {
-                tdExpiry.classList.add('orange');
-            } else if (diffDays <= 7) {
-                tdExpiry.classList.add('yellow');
-            } else {
-                tdExpiry.classList.add('green');
+
+    // ✅ ดึงข้อมูลจาก `fetchItems.php`
+    fetch('../List/fetchItems.php')
+        .then(res => res.json())
+        .then(data => {
+            console.log("Data received:", data); // ✅ Debug ดูข้อมูลที่ได้จาก fetchItems.php
+
+            if (!data || !Array.isArray(data) || data.length === 0) {
+                console.warn("ไม่มีข้อมูลรายการหมดอายุ");
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">ไม่มีรายการอาหาร</td></tr>`;
+                return;
             }
-        }
-        tr.appendChild(tdExpiry);
-  
-        tbody.appendChild(tr);
-    });
+
+            // ✅ เรียงตามวันหมดอายุ
+            data.sort((a, b) => new Date(a.expiry_date) - new Date(b.expiry_date));
+
+            tbody.innerHTML = ""; // ล้างข้อมูลก่อนแสดง
+
+            data.forEach(item => {
+                const tr = document.createElement('tr');
+
+                // ✅ รูปภาพ
+                const tdImage = document.createElement('td');
+                const img = document.createElement('img');
+                img.src = `/ProjectComLab-main/${item.image_path}`;
+                img.alt = item.item_name;
+                img.style.width = "50px"; // ปรับขนาดรูปภาพ
+                tdImage.appendChild(img);
+                tr.appendChild(tdImage);
+
+                // ✅ ชื่อ
+                const tdName = document.createElement('td');
+                tdName.textContent = item.item_name;
+                tr.appendChild(tdName);
+
+                // ✅ ประเภทอาหาร
+                const tdType = document.createElement('td');
+                tdType.textContent = item.type || 'ไม่ระบุ';
+                tr.appendChild(tdType);
+
+                // ✅ คำนวณวันหมดอายุ
+                const tdExpiry = document.createElement('td');
+                const expiryDate = new Date(item.expiry_date);
+                const diffDays = Math.ceil((expiryDate - today) / (1000 * 60 * 60 * 24));
+
+                if (diffDays <= 0) {
+                    tdExpiry.textContent = 'หมดอายุแล้ว';
+                    tdExpiry.classList.add('expired');
+                } else {
+                    tdExpiry.textContent = `${diffDays} วัน`;
+                    if (diffDays <= 3) tdExpiry.classList.add('orange');
+                    else if (diffDays <= 7) tdExpiry.classList.add('yellow');
+                    else tdExpiry.classList.add('green');
+                }
+                tr.appendChild(tdExpiry);
+
+                tbody.appendChild(tr);
+            });
+        })
+        .catch(error => {
+            console.error("เกิดข้อผิดพลาดในการดึงข้อมูล:", error);
+        });
 });
