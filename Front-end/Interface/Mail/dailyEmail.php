@@ -17,10 +17,10 @@ while ($user = $result->fetch_assoc()) {
 
     // 🔹 ดึงรายการอาหารที่ต้องแจ้งเตือน (1, 3, 7 วัน และรายการหมดอายุแล้ว)
     $stmt = $conn->prepare("
-        SELECT item_name, expiry_date, DATEDIFF(expiry_date, ?) + 1 AS days_left
+        SELECT item_name, expiry_date, DATEDIFF(expiry_date, ?) AS days_left
         FROM lists 
         WHERE user_id = ? 
-        AND (DATEDIFF(expiry_date, ?) + 1 IN (1, 3, 7) OR expiry_date < ?)
+        AND (DATEDIFF(expiry_date, ?) +1  IN (1, 3, 7) OR expiry_date < ?)
         ORDER BY expiry_date ASC
     ");
     $stmt->bind_param("siss", $today, $user_id, $today, $today);
