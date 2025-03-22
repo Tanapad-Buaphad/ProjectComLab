@@ -1,0 +1,339 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: #333;
+    text-decoration: none;
+}
+
+body {
+    background-color: #fafaf8;
+    font-family: 'Prompt', sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* Navbar */
+nav {
+    background-color: #6ebc48;
+    padding: 1.5rem 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 1.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 9999;
+}
+
+.nav-con {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    width: 130px;
+}
+
+.menu ul {
+    display: flex;
+    list-style: none;
+}
+
+.menu li {
+    margin: 1rem;
+}
+
+.menu li a {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: white;
+    transition: color 0.3s;
+}
+
+.menu li a:hover {
+    color: #ff5722;
+}
+
+.menu-bar {
+    display: none;
+    cursor: pointer;
+    margin: 1rem;
+}
+
+.bar1, .bar2, .bar3 {
+    width: 35px;
+    height: 5px;
+    background-color: #ffffff;
+    margin: 6px 0;
+    transition: 0.4s;
+    border-radius: 4px;
+}
+
+/* Category Section */
+.category {
+    text-align: center;
+    margin: 3rem;
+}
+
+.head h1 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: #ff5722;
+}
+
+/* Topic Cards */
+.topic {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.topic-box {
+    position: relative;
+    width: 100%;
+    border-radius: 1rem;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    height: 300px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.topic-box:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Text Overlay */
+.topic-box h3 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.8rem;
+    color: white;
+    font-weight: bold;
+    text-shadow: 0px 4px 8px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.topic-box:hover h3 {
+    opacity: 1;
+}
+
+/* Background Images */
+.topic1 {
+    background-image: url("../Picture/green.png");
+}
+
+.topic2 {
+    background-image: url("../Picture/meat.png");
+}
+
+.topic3 {
+    background-image: url("../Picture/dairy.png");
+}
+
+.topic4 {
+    background-image: url("../Picture/frozen.png");
+}
+
+.topic5 {
+    background-image: url("../Picture/drinks.png");
+}
+
+.topic6 {
+    background-image: url("../Picture/ETC.png");
+}
+
+@media only screen and (max-width: 1080px) {
+    .topic-box h3 {
+        opacity: 1;
+    }
+}
+
+/* เพิ่ม CSS ต่อจากของเดิม */
+
+/* Tablet (768px - 1024px) */
+@media only screen and (min-width: 768px) and (max-width: 1024px) {
+    .container {
+        padding: 0 2rem;
+    }
+
+    .topic {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .topic-box {
+        height: 250px;
+    }
+
+    .topic-box h3 {
+        font-size: 1.5rem;
+    }
+
+    .head h1 {
+        font-size: 2rem;
+    }
+
+    .menu li a {
+        font-size: 1.2rem;
+    }
+}
+
+/* Mobile Large (425px - 767px) */
+@media only screen and (min-width: 425px) and (max-width: 767px) {
+    .container {
+        padding: 0 1.5rem;
+    }
+
+    .topic {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+
+    .topic-box {
+        height: 200px;
+    }
+
+    .topic-box h3 {
+        font-size: 1.3rem;
+    }
+
+    .head h1 {
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+    }
+
+    nav {
+        padding: 1rem 0;
+        margin-bottom: 1.5rem;
+    }
+
+    .logo img {
+        width: 100px;
+    }
+}
+
+/* Mobile Small (320px - 424px) */
+@media only screen and (max-width: 424px) {
+    .container {
+        padding: 0 1rem;
+    }
+
+    .topic {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .topic-box {
+        height: 180px;
+    }
+
+    .topic-box h3 {
+        font-size: 1.2rem;
+    }
+
+    .head h1 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    nav {
+        padding: 0.8rem 0;
+        margin-bottom: 1rem;
+        border-radius: 1rem;
+    }
+
+    .logo img {
+        width: 80px;
+    }
+
+    .category {
+        margin: 1.5rem;
+    }
+}
+
+/* ปรับปรุง Menu Mobile */
+@media only screen and (max-width: 860px) {
+    .menu {
+        display: none;
+    }
+    .menu-bar {
+        display: inline-block;
+    }
+    .menu.active {
+        display: block;
+        position: absolute;
+        top: 100px;
+        left: 0;
+        right: 0;
+        background-color: #80c95b;
+        padding: 1rem;
+        border-radius: 0 0 1rem 1rem;
+    }
+
+    .menu.active ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .menu.active li {
+        margin: 0.5rem 0;
+    }
+    .menu.active li:hover {
+        background-color: #8ccf6a;
+        width: 100%;
+        text-align: center;
+        height: 100%;
+    }
+
+    .menu.active a {
+        font-size: 1.1rem;
+    }
+}
+
+/* Menu Bar Animation */
+.change .bar1 {
+    transform: rotate(-45deg) translate(-9px, 6px);
+}
+
+.change .bar2 {
+    opacity: 0;
+}
+
+.change .bar3 {
+    transform: rotate(45deg) translate(-8px, -8px);
+}
+
+/* Hover Effects */
+@media (hover: hover) {
+    .topic-box::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.4);
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .topic-box:hover::before {
+        opacity: 1;
+    }
+
+    .topic-box:active {
+        transform: scale(0.98);
+    }
+}
